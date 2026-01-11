@@ -63,6 +63,20 @@ const uint32_t lamp_jump[H] = {
   0,0,0,0,0,0,0
 };
 
+const uint32_t lamp_drop[H] = {
+  0,0,0,0,0,0,0,0,
+  0b0000011000000000000,
+  0b0000111100000000000,
+  0b0000111100000000000,
+  0b0000011000000000000,
+  0b0000000100000000000,
+  0b0000001000000000000,
+  0b0000010000000000000,
+  0b0000010000000000000,
+  0b0000111000000000000,
+  0b0000000000000000000,
+};
+
 /* ================= DRAW BITMAP ================= */
 
 void drawBitmap(const uint32_t *bmp, CRGB color, int8_t xOff, int8_t yOff = 0) {
@@ -97,7 +111,7 @@ void lampHopIn() {
   for (int x = 10; x >= -10; x--) {
     FastLED.clear();
     drawBitmap(pixar_text, CRGB::Blue, 0);
-    if(x == 0){
+    if(x == 0 || x == -3 || x == -6){
       drawBitmap(lamp_jump, CRGB::Red, x);
       jumping = 1;
     }
@@ -136,11 +150,15 @@ void lampJumpSmashI() {
 }
 
 void finalPose() {
-
+  FastLED.clear();
+  drawBitmap(pixar_text, CRGB::Blue, 0);
+  drawBitmap(lamp_stand, CRGB::Red, -10, 6);
+  FastLED.show();
+  delay(250);
 
   for (int i = 0; i < 3; i++) {
     FastLED.clear();
-    drawBitmap(lamp_stand, CRGB::Red, -10, 6);
+    drawBitmap(lamp_drop, CRGB::Red, 0);
     FastLED.show();
     delay(150);
   }
