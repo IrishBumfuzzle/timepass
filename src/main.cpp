@@ -112,7 +112,7 @@ void lampHopIn() {
     FastLED.clear();
     drawBitmap(pixar_text, CRGB::Blue, 0);
     if(x == 0 || x == -3 || x == -6){
-      drawBitmap(lamp_jump, CRGB::Red, x);
+      drawBitmap(lamp_jump, CRGB::Yellow, x);
       jumping = 1;
     }
     else{
@@ -121,7 +121,7 @@ void lampHopIn() {
 
       if(y <= max_y) jumping = 0;
 
-      drawBitmap(lamp_stand, CRGB::Red, x, y);
+      drawBitmap(lamp_stand, CRGB::Yellow, x, y);
     }
     FastLED.show();
     delay(120);
@@ -134,7 +134,7 @@ void lampJumpSmashI() {
     for (int y = 0; y < 4; y++) {
       FastLED.clear();
       drawBitmap(pixar_text, CRGB::Blue, 0);
-      drawBitmap(lamp_jump, CRGB::Red, -10, y);
+      drawBitmap(lamp_jump, CRGB::Yellow, -10, y);
       FastLED.show();
       delay(90);
     }
@@ -144,7 +144,7 @@ void lampJumpSmashI() {
   // Smash: remove i
   FastLED.clear();
   drawBitmap(pixar_text, CRGB::Blue, 0);
-  drawBitmap(lamp_stand, CRGB::Red, -10, 6);
+  drawBitmap(lamp_stand, CRGB::Yellow, -10, 6);
   FastLED.show();
   delay(200);
 }
@@ -152,16 +152,22 @@ void lampJumpSmashI() {
 void finalPose() {
   FastLED.clear();
   drawBitmap(pixar_text, CRGB::Blue, 0);
-  drawBitmap(lamp_stand, CRGB::Red, -10, 6);
+  drawBitmap(lamp_stand, CRGB::Yellow, -10, 6);
   FastLED.show();
-  delay(250);
+  delay(1000);
 
   for (int i = 0; i < 3; i++) {
     FastLED.clear();
-    drawBitmap(lamp_drop, CRGB::Red, 0);
+    drawBitmap(pixar_text, CRGB::Blue, 0);
+    drawBitmap(lamp_drop, CRGB::Yellow, 0, 1);
+
     FastLED.show();
     delay(150);
   }
+
+  FastLED.clear();
+  drawBitmap(lamp_drop, CRGB::Yellow, 0, 1);
+  FastLED.show();
 }
 
 /* ================= SETUP ================= */
@@ -181,7 +187,7 @@ void loop() {
   lampHopIn();
   lampJumpSmashI();
   finalPose();
-  // drawBitmap(lamp_stand, CRGB::Red, 0, 0);
+  // drawBitmap(lamp_stand, CRGB::Yellow, 0, 0);
   // FastLED.show();
 
   delay(3000);
