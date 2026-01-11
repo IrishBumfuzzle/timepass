@@ -164,6 +164,7 @@ void finalPose() {
     FastLED.show();
     delay(150);
   }
+  delay(1000);
 
   FastLED.clear();
   drawBitmap(lamp_drop, CRGB::Yellow, 0, 1);
